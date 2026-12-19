@@ -1,58 +1,77 @@
 <p align="center">
-  <img src="./assets/icon.png" alt="PinPin PANG! Icon" width="76" />
+  <img src="./assets/icon.png" alt="PINPIN-PANG! Icon" width="76" />
   &nbsp;&nbsp;
-  <img src="./assets/wordmark.png" alt="PinPin PANG!" width="260" />
+  <img src="./assets/wordmark.png" alt="PINPIN-PANG!" width="260" />
 </p>
 
-<h1 align="center">拼拼PANG! (PinPin PANG!)</h1>
+<h1 align="center">PINPIN-PANG! (拼拼PANG!)</h1>
 
 <p align="center">
-  A free, clean, 100% client-side photo collage and long-stitch web app — <strong>every photo stays inside your browser and is never uploaded.</strong>
-</p>
-
-<p align="center">
-  <a href="./README.md">简体中文</a> | English
+  <strong>A local-first, single-file HTML photo collage &amp; batch stitching tool for desktop workflows.</strong><br />
+  Batch import · Make multiple collages · Effortless adjustments · Export all at once — 100% in your browser, zero uploads.
 </p>
 
 <p align="center">
-  <a href="https://lyons09.github.io/pinpin-pang/"><strong>Live App → https://lyons09.github.io/pinpin-pang/</strong></a>
+  <a href="./README.md">简体中文</a> | <a href="./README.zh-TW.md">繁體中文</a> | English
+</p>
+
+<p align="center">
+  <a href="https://pinpinpang.dpdns.org/"><strong>Open Online → pinpinpang.dpdns.org</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://lyons09.github.io/pinpin-pang-photo-collage/">GitHub Pages Mirror</a>
 </p>
 
 ---
 
-## Features
+## Why I Built This
 
-- **Multi-Photo Collages & Long-Stitch**: Built-in templates for 1–6 and 9 photos, plus seamless vertical/horizontal long-stitching (auto-appends new slots as you click photos).
-- **Custom Grid Builder**: Visual grid editor with adjustable row/column weights and rectangular cell merging. Saved templates of any cell count remain accessible under the **Custom** tab.
-- **Reusable Style Presets**: Save layout, aspect ratio, gap, padding, corner radius, background color, and fit mode, then apply them to any collage while keeping your placed photos.
-- **Precise Framing Controls**: Drag inside a cell to pan with center & edge snapping plus a live minimap, zoom via scroll wheel or pinch, rotate 90°, flip horizontally, and toggle between **Fit** and **Fill**. Panning and swapping are separated to prevent accidental swaps when dragging near cell edges.
-- **Batch Workflow & Built-in ZIP Export**: Create and organize multiple collages, use one-click **Fill in Order** / **Generate All**, and apply appearance settings across all collages. Includes a zero-dependency CRC32 ZIP builder, File System Access API support (Chrome/Edge), clipboard copy, Web Share, and embedded-iframe save fallbacks.
-- **Auto Draft Recovery (IndexedDB)**: Automatically saves photo blobs and collage state to IndexedDB so you can restore unfinished work after refreshing or reopening the tab.
-- **Mobile-First Experience**: Single-row compact header, large edge-to-edge sticky preview (`48dvh`, clean unobstructed unselected cells on touch), horizontal photo filmstrip with an inline **+ Add** tile, horizontal template/ratio strips, and a 5-tab bottom bar (Photos / Layout / Adjust / Style / Export).
-- **30-Step Undo / Redo**: Full history stack with photo archiving so even removed photos can be restored.
-- **Single-File, Zero Dependencies**: Everything lives in a single static `index.html` file — works offline right from your disk.
+After culling and editing a batch of photos in desktop software like Lightroom, you often just want a lightweight tool to stitch them into collages — and a zero-install, single-file HTML app that runs completely locally is a great fit.
 
-## Shortcuts & Tips
+**PINPIN-PANG!** is built specifically for that desktop workflow: **Batch Import → Pick Layout → Fine-Tune → Make Multiple Collages → Batch Export**, keeping every step fast and effortless. Decorative extras like fancy text and stickers are intentionally left to more specialized tools.
 
-| Action | Description |
+## Key Highlights
+
+### 1. Local-First, Opens Instantly
+- **Zero uploads, zero tracking**: Decoding, rendering, and ZIP packaging all run locally in your browser — originals never leave your computer.
+- **Single-file &amp; offline-ready**: The entire app is one standalone [`index.html`](./index.html); use it online or download and open it offline anytime.
+
+### 2. Batch Import → Multi-Collage → One-Click Export
+- **Import whole batches**: Multi-select, drag and drop, or paste straight from your clipboard (`Ctrl/Cmd + V`).
+- **Multi-collage tracking**: Edit multiple collages side by side; photos are automatically tagged *Used / Unused* with a one-click *Unused* filter.
+- **Sequential auto-fill**: Fill the active collage in pool order, or click **Generate All** to turn every unused photo into collages in one go using your current layout.
+- **Style sync &amp; batch ZIP**: Sync appearance across all collages in one click, then download individually or as a single ZIP (Chrome / Edge support folder selection).
+
+### 3. Rich Layouts &amp; Custom Grids
+- **Everyday templates**: Built-in layouts for 1–6 &amp; 9 photos, plus seamless vertical/horizontal long stitching (auto-adds slots as you click).
+- **Visual custom grid editor**: Adjust row/column weights and merge any rectangular cells to create unlimited local layouts.
+- **Style presets**: Save your favorite layout, ratio, spacing, radius, and background, then switch presets without losing placed photos.
+
+### 4. Fast, Intuitive Cell Adjustments
+- **Fine-tune position &amp; snap guides**: Drag right inside each cell with magnetic center/edge guides and a live minimap.
+- **Wheel zoom, rotate &amp; flip**: Smooth mouse-wheel zooming, 90° rotation, and horizontal flip.
+- **Double-click Fill ↔ Fit**: **Double-click** any photo to instantly toggle between *Fill* and *Fit*.
+- **Easy swapping**: Drag the top-right **Swap** handle or use the toolbar button to swap photos between cells.
+
+### 5. Built-In Safety Nets
+- **30-step Undo / Redo**: Covers layout changes, adjustments, and deleted photos.
+- **Auto-draft recovery**: Progress auto-saves to local IndexedDB so you can restore your work after a refresh or accidental close.
+
+## Quick Controls
+
+| Action | Result |
 | :--- | :--- |
-| Click a pool photo | Fill the next empty slot (auto-appends in long-stitch mode) |
-| Drag inside a cell | Pan framing with center and edge magnetic snapping |
-| Drag the swap handle / click **Swap** | Swap photos between two cells |
-| Double-click a photo | Toggle between Fill and Fit |
-| Scroll wheel / pinch | Zoom (on touch devices, tap a cell first to select it) |
-| `Ctrl/Cmd + Z` / `Ctrl/Cmd + Shift + Z` | Undo / Redo |
-| `Ctrl/Cmd + V` | Paste images directly from the clipboard |
-| `Delete` / `Backspace` | Remove the selected cell's photo back to the pool |
+| Click a photo in the pool | Fills the next empty slot (long-stitch mode auto-adds slots) |
+| Drag inside a cell | Pan &amp; reframe (with center &amp; edge snap guides) |
+| **Double-click a photo** | Toggle **Fill ↔ Fit** |
+| **Scroll wheel** / pinch | Zoom photo |
+| Drag the top-right **Swap** handle | Swap photos between two cells |
+| `Ctrl/Cmd + V` | Paste images straight from the clipboard |
+| `Ctrl/Cmd + Z` / `Ctrl/Cmd + Shift + Z` | Undo / Redo (up to 30 steps) |
+| `Delete` / `Backspace` | Remove the photo from the selected cell |
 
-## Formats & Privacy
+## Formats, Quality &amp; Usage Notes
 
-- **Privacy**: All image decoding, canvas rendering, and ZIP packaging run strictly on your device. No backend, no uploads, no analytics.
-- **Supported Formats**: JPG, PNG, and WebP everywhere. **HEIC/HEIF** decoding depends on browser support (native in Safari/iOS; if decoding fails in desktop Chrome/Edge, a persistent notice lists the affected files and recommends converting to JPG/PNG).
-- **Quality & File Size**: Choose from Original / HD / Balanced / Small and JPG / PNG (transparent background supported). Output dimensions update live, with on-demand cached file-size estimation.
-
-## Run Locally
-
-Download [`index.html`](./index.html) and open it directly in any modern browser — no build step or server required.
-
-> Note: The app UI is currently in Simplified Chinese.
+- **Supported formats**: JPG / PNG / WebP work across all browsers. **HEIC / HEIF** decoding depends on your browser (native on Safari / iOS; desktop Chrome / Edge will show a clear prompt to convert to JPG/PNG if unsupported).
+- **Output quality**: Four presets (*Original / High / Balanced / Compact*) and JPG / PNG (with transparent background support), live pixel dimensions, and on-demand file size estimates.
+- **Offline use**: Download [`index.html`](./index.html) and open it directly in any modern browser.
+- **Platform note**: Designed primarily for **desktop browsers**. It also opens on mobile browsers, though the mobile web experience is fairly basic — desktop is recommended for heavy batch collaging.
