@@ -438,6 +438,24 @@
       color: var(--text);
     }
 
+    .guide-tip {
+      margin-top: 4px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .guide-help-link {
+      min-height: 0;
+      padding: 0 2px;
+      font-size: inherit;
+      font-weight: 700;
+      color: var(--accent-strong);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .guide-bar .spacer {
       flex: 1
     }
@@ -3640,6 +3658,7 @@
             <span>所有照片仅在本机浏览器处理</span>
           </div>
           <div class="steps"><span>① 添加照片到候选区</span><span>② 选张数/长图，点候选图填入</span><span>③ 下载成品或打包 ZIP</span></div>
+          <div class="guide-tip">更多操作说明可点击顶部<button type="button" class="guide-help-link" id="btnGuideHelp">「?」按钮</button></div>
         </div>
         <button class="guide-close" id="guideClose" type="button" aria-label="关闭引导">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -3865,7 +3884,7 @@
       </div>
       <ul class="help-list">
         <li><span class="k">点候选图</span><span class="v">填入空位；拼长图时放满会自动续加新格</span></li>
-        <li><span class="k">拖动照片</span><span class="v">格内平移构图（带居中与边缘磁吸，拖出边界不误换位）</span></li>
+        <li><span class="k">拖动照片</span><span class="v">格内平移构图（带居中与边缘磁吸）</span></li>
         <li><span class="k">交换位置</span><span class="v">按住格子右上角「换位」拖到另一格，或点下方工具条「换位」</span></li>
         <li><span class="k">双击照片</span><span class="v">裁满格子 ↔ 完整显示</span></li>
         <li><span class="k">旋转 / 镜像</span><span class="v">选中格子后在下方工具条点旋转 90° 或水平镜像</span></li>
@@ -6923,6 +6942,7 @@
 
       function closeHelp() { closeModalOverlay($("helpOverlay")); }
       $("btnHelp").onclick = function () { openModalOverlay($("helpOverlay"), $("helpClose")); };
+      if ($("btnGuideHelp")) $("btnGuideHelp").onclick = function () { $("btnHelp").click(); };
       $("helpClose").onclick = closeHelp;
       $("helpOverlay").addEventListener("click", function (ev) { if (ev.target === $("helpOverlay")) closeHelp(); });
 
