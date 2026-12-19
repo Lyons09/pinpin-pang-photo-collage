@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="./assets/logo-banner.png" alt="PinPin PANG!" width="560" />
+  <img src="./assets/icon.png" alt="PinPin PANG! Icon" width="76" />
+  &nbsp;&nbsp;
+  <img src="./assets/wordmark.png" alt="PinPin PANG!" width="260" />
 </p>
 
 <h1 align="center">拼拼PANG! (PinPin PANG!)</h1>
@@ -26,7 +28,7 @@
 - **Precise Framing Controls**: Drag inside a cell to pan with center & edge snapping plus a live minimap, zoom via scroll wheel or pinch, rotate 90°, flip horizontally, and toggle between **Fit** and **Fill**. Panning and swapping are separated to prevent accidental swaps when dragging near cell edges.
 - **Batch Workflow & Built-in ZIP Export**: Create and organize multiple collages, use one-click **Fill in Order** / **Generate All**, and apply appearance settings across all collages. Includes a zero-dependency CRC32 ZIP builder, File System Access API support (Chrome/Edge), clipboard copy, Web Share, and embedded-iframe save fallbacks.
 - **Auto Draft Recovery (IndexedDB)**: Automatically saves photo blobs and collage state to IndexedDB so you can restore unfinished work after refreshing or reopening the tab.
-- **Mobile-First Experience**: Sticky preview canvas with a 5-tab bottom bar (Photos / Layout / Adjust / Style / Export) on narrow screens so you can see live updates while picking photos.
+- **Mobile-First Experience**: Single-row compact header, large edge-to-edge sticky preview (`48dvh`, clean unobstructed unselected cells on touch), horizontal photo filmstrip with an inline **+ Add** tile, horizontal template/ratio strips, and a 5-tab bottom bar (Photos / Layout / Adjust / Style / Export).
 - **30-Step Undo / Redo**: Full history stack with photo archiving so even removed photos can be restored.
 - **Single-File, Zero Dependencies**: Everything lives in a single static `index.html` file — works offline right from your disk.
 
