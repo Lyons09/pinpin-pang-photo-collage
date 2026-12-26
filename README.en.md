@@ -21,6 +21,10 @@
   <a href="https://lyons09.github.io/pinpin-pang-photo-collage/">GitHub Pages Mirror</a>
 </p>
 
+<p align="center">
+  <img src="./assets/preview-en.jpg" alt="PINPIN-PANG! Desktop Interface" width="100%" />
+</p>
+
 ---
 
 ## Why I Built This
@@ -28,6 +32,12 @@
 After culling and editing a batch of photos in desktop software like Lightroom, you often just want a lightweight tool to stitch them into collages — and a zero-install, single-file HTML app that runs completely locally is a great fit.
 
 **PINPIN-PANG!** is built specifically for that desktop workflow: **Batch Import → Pick Layout → Fine-Tune → Make Multiple Collages → Batch Export**, keeping every step fast and effortless. Decorative extras like fancy text and stickers are intentionally left to more specialized tools.
+
+## Quick Demo
+
+<p align="center">
+  <img src="./assets/demo.gif" alt="PINPIN-PANG! batch import, cell adjust, and auto-fill demo" width="100%" />
+</p>
 
 ## Key Highlights
 

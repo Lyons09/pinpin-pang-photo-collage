@@ -21,6 +21,10 @@
   <a href="https://lyons09.github.io/pinpin-pang-photo-collage/">GitHub Pages 入口</a>
 </p>
 
+<p align="center">
+  <img src="./assets/preview-zh.jpg" alt="拼拼PANG! 介面預覽" width="100%" />
+</p>
+
 ---
 
 ## 為什麼做這個工具？
@@ -28,6 +32,12 @@
 當用 Lightroom 這類桌面軟體完成照片精選與修圖後，往往還需要一個夠輕量的工具把圖片拼在一起——無需安裝、全部在本機執行的單檔 HTML 就是很理想的選擇。
 
 **拼拼PANG!** 正是面向這個場景打造的：專注打磨「**批次匯入 → 選擇版式 → 微調構圖 → 連續拼多張 → 批次匯出**」這條工作鏈條，把每一步都做到順手高效。至於加花字、貼紙這類裝飾功能，就留給更專業的工具吧。
+
+## 操作示範
+
+<p align="center">
+  <img src="./assets/demo.gif" alt="拼拼PANG! 批次匯入、調圖與一鍵產生成品示範" width="100%" />
+</p>
 
 ## 核心亮點
 

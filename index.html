@@ -3745,6 +3745,7 @@
         <div class="head-row fin-head">
           <h2><span data-i18n="fin.title">成品</span> <span class="sub num" id="finCounts"></span></h2>
           <span class="spacer"></span>
+          <button class="mini-btn fin-add-btn" id="btnClearFin" type="button" title="清空全部成品，仅保留 1 张空白画布（候选照片保留）" aria-label="清空全部成品" data-i18n="fin.clear" data-i18n-title="fin.clearTitle" data-i18n-aria="fin.clearAria">清空</button>
           <button class="mini-btn fin-add-btn" id="btnNewInFin" type="button" title="新建成品" aria-label="新建成品" data-i18n-title="nav.newCollage" data-i18n-aria="nav.newCollage">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
             <span data-i18n="nav.newShort">新建</span>
@@ -4124,6 +4125,10 @@
     "fin.aria": "成品列表",
     "fin.title": "成品",
     "fin.counts": "{n} 张",
+    "fin.clear": "清空",
+    "fin.clearTitle": "清空全部成品，仅保留 1 张空白画布（候选照片保留）",
+    "fin.clearAria": "清空全部成品",
+    "fin.clearedAll": "成品区已清空",
     "fin.prev": "向左浏览成品",
     "fin.next": "向右浏览成品",
     "fin.stripAria": "成品列表，可左右滑动浏览",
@@ -4582,6 +4587,10 @@
     "fin.aria": "成品清單",
     "fin.title": "成品",
     "fin.counts": "{n} 張",
+    "fin.clear": "清空",
+    "fin.clearTitle": "清空全部成品，僅保留 1 張空白畫布（候選照片保留）",
+    "fin.clearAria": "清空全部成品",
+    "fin.clearedAll": "成品區已清空",
     "fin.prev": "向左瀏覽成品",
     "fin.next": "向右瀏覽成品",
     "fin.stripAria": "成品清單，可左右滑動瀏覽",
@@ -5040,6 +5049,10 @@
     "fin.aria": "Collages",
     "fin.title": "Collages",
     "fin.counts": "{n}",
+    "fin.clear": "Clear",
+    "fin.clearTitle": "Clear all collages and reset to 1 blank canvas (keeps pool photos)",
+    "fin.clearAria": "Clear all collages",
+    "fin.clearedAll": "All collages cleared",
     "fin.prev": "Scroll left",
     "fin.next": "Scroll right",
     "fin.stripAria": "Collages list, scroll horizontally",
@@ -6510,6 +6523,7 @@
       $("btnFillOrder").disabled = !unused || (c.mode !== "long" && !activeEmptySlots);
       $("btnGenerateAll").disabled = !unused;
       $("btnClearSlots").disabled = !activeHas;
+      if ($("btnClearFin")) $("btnClearFin").disabled = (collages.length <= 1 && !activeHas);
       $("btnAddLongSlot").hidden = c.mode !== "long";
       $("btnSwapOrder").disabled = !c || (c.mode === "grid" && c.count === 1) || c.slots.filter(Boolean).length < 2;
       Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (chip) { chip.disabled = !hasPool; });
@@ -8557,9 +8571,20 @@
         if (!poolOrder.length) return;
         pushHistory(snapshotState());
         photos.clear(); poolOrder = [];
-        collages.forEach(function (c) { c.slots = (c.mode === "long") ? [null, null] : c.slots.map(function () { return null; }); });
+        var kept = newCollage(active());
+        collages = [kept]; activeId = kept.id; selSlot = 0;
         replaceSlot = null; swapFrom = null; refresh(); toast(t("pool.cleared"), true);
       };
+      if ($("btnClearFin")) {
+        $("btnClearFin").onclick = function () {
+          var c = active();
+          if (collages.length <= 1 && !(c && c.slots.some(Boolean))) return;
+          pushHistory(snapshotState());
+          var kept = newCollage(c);
+          collages = [kept]; activeId = kept.id; selSlot = 0;
+          replaceSlot = null; swapFrom = null; refresh(); toast(t("fin.clearedAll"), true);
+        };
+      }
       Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (chip) {
         chip.onclick = function () {
           poolFilter = chip.dataset.filter;
